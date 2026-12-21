@@ -1,5 +1,5 @@
 /**
- * ANTORA DIGITAL / PRODUÇÃO 01
+ * VANTORA DIGITAL / PRODUÇÃO 01
  * Studio Malu Bertinoti • Marília, SP
  * Prévia Demonstrativa Híbrida (Studio Evie Nails × Dear Sundays × @studiomalubertinoti.nails)
  */

@@ -1,4 +1,4 @@
-# ANTORA DIGITAL / PRODUÇÃO 01
+# VANTORA DIGITAL / PRODUÇÃO 01
 **Cliente:** Studio Malu Bertinoti • Marília, SP  
 **Referência de identidade da cliente:** https://www.instagram.com/studiomalubertinoti.nails/  
 **Referências visuais e estruturais combinadas:** https://studioevienails.com.br/ × https://dearsundays.com/  
