@@ -1,0 +1,724 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" data-theme="equilibrio" data-photos="demo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Malu Bertinoti • Nail Designer em Marília, SP (Prévia Demonstrativa)</title>
+  <meta
+    name="description"
+    content="Compare Banho de Gel e Alongamento lado a lado no celular e veja como consultar horários disponíveis no Studio Malu Bertinoti em Marília, SP."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra Demonstrativa Recolhível (Antora Digital / Produção 01) -->
+  <aside class="demo-bar" id="previewBar" aria-label="Controles da prévia demonstrativa">
+    <div class="demo-bar__inner">
+      <div class="demo-bar__title">
+        <span class="demo-bar__dot" aria-hidden="true"></span>
+        <span><strong>Prévia Demonstrativa</strong> • Antora Digital / Produção 01</span>
+      </div>
+
+      <div class="demo-bar__actions">
+        <button
+          type="button"
+          class="demo-bar__btn demo-bar__btn--sim"
+          id="toggleMobileSim"
+          aria-pressed="false"
+          title="Simular tela de celular (390px) no computador"
+        >
+          Simular celular
+        </button>
+        <button
+          type="button"
+          class="demo-bar__btn"
+          id="togglePreviewDrawer"
+          aria-expanded="false"
+          aria-controls="previewDrawer"
+        >
+          Itens em aprovação (3)
+        </button>
+        <button
+          type="button"
+          class="demo-bar__btn demo-bar__btn--clean"
+          id="hidePreviewBar"
+          title="Ocultar barra para ver a página limpa"
+        >
+          Ver limpa
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-drawer" id="previewDrawer" hidden>
+      <p class="demo-drawer__intro">
+        Conforme o briefing confirmado (18/12/2026), <strong>estilo visual, fotos e canal de agendamento</strong> ainda aguardam aprovação da Malu. Teste as variações demonstrativas abaixo:
+      </p>
+
+      <div class="demo-drawer__grid">
+        <!-- 1. Estilo visual -->
+        <div class="demo-control">
+          <span class="demo-control__label">1. Estilo visual (proposta em aberto)</span>
+          <div class="demo-segmented" role="group" aria-label="Proposta de estilo visual">
+            <button type="button" class="demo-segmented__btn is-active" data-set-theme="equilibrio">
+              Linho &amp; Areia (Base)
+            </button>
+            <button type="button" class="demo-segmented__btn" data-set-theme="rose">
+              Creme &amp; Rosé
+            </button>
+            <button type="button" class="demo-segmented__btn" data-set-theme="cacau">
+              Cacau &amp; Bronze
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Fotos -->
+        <div class="demo-control">
+          <span class="demo-control__label">2. Fotos (aguardando seleção da Malu)</span>
+          <div class="demo-segmented" role="group" aria-label="Modo de exibição das fotos">
+            <button type="button" class="demo-segmented__btn is-active" data-set-photos="demo">
+              Ambientação demonstrativa
+            </button>
+            <button type="button" class="demo-segmented__btn" data-set-photos="moldura">
+              Molduras neutras
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Canal de agendamento -->
+        <div class="demo-control">
+          <span class="demo-control__label">3. Canal de agendamento (em definição)</span>
+          <div class="demo-segmented" role="group" aria-label="Simulação do canal de agendamento">
+            <button type="button" class="demo-segmented__btn is-active" data-set-channel="pendente">
+              Neutro (Copiar + Direct)
+            </button>
+            <button type="button" class="demo-segmented__btn" data-set-channel="whatsapp">
+              Simular WhatsApp
+            </button>
+            <button type="button" class="demo-segmented__btn" data-set-channel="instagram">
+              Direct Instagram
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <button
+    type="button"
+    class="demo-reopen"
+    id="reopenPreviewBar"
+    hidden
+    aria-label="Reabrir controles da prévia demonstrativa"
+  >
+    Modo Prévia
+  </button>
+
+  <!-- Stage permite simular exatamente 390px no desktop quando ativado -->
+  <div class="device-stage" id="deviceStage">
+    <div class="site-canvas">
+      <!-- Faixa superior areia (inspiração Dear Sundays) -->
+      <div class="sand-announcement">
+        <span>DELICADEZA • TÉCNICA • CUIDADO — MARÍLIA, SP</span>
+      </div>
+
+      <!-- Cabeçalho editorial limpo (meio-termo Dear Sundays × Studio Evie) -->
+      <header class="site-header" id="inicio">
+        <div class="container site-header__inner">
+          <a href="#inicio" class="brand-lockup" aria-label="Studio Malu Bertinoti - Início">
+            <span class="brand-monogram" aria-hidden="true">MB</span>
+            <span class="brand-text">
+              <strong class="brand-text__name">Malu Bertinoti</strong>
+              <small class="brand-text__role">Nail Designer</small>
+            </span>
+          </a>
+
+          <nav class="site-nav" aria-label="Navegação principal">
+            <a href="#comparativo" class="site-nav__link">Comparar</a>
+            <a href="#cuidado" class="site-nav__link">O Estúdio</a>
+            <a href="#horarios" class="site-nav__link">Horários</a>
+            <a href="#duvidas" class="site-nav__link">Dúvidas</a>
+          </nav>
+
+          <a href="#horarios" class="pill-btn pill-btn--espresso pill-btn--sm">
+            Horários <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO EDITORIAL (wash creme-rosado Dear Sundays + acolhimento local Studio Evie) -->
+        <section class="hero-section">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Studio Malu Bertinoti • Marília, SP</p>
+              <h1 class="hero-title">
+                Cuidado, técnica e naturalidade para a rotina das suas unhas.
+              </h1>
+              <p class="hero-subtitle">
+                Compare <strong>Banho de Gel</strong> e <strong>Alongamento</strong> lado a lado para escolher com tranquilidade o ideal para você hoje — e saiba exatamente como consultar horários disponíveis.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#comparativo" class="pill-btn pill-btn--espresso">
+                  Comparar os serviços <span aria-hidden="true">→</span>
+                </a>
+                <a href="#horarios" class="pill-btn pill-btn--sand">
+                  Como perguntar horários
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <figure class="editorial-frame editorial-frame--hero" data-slot="hero">
+                <img
+                  src="hero-ritual.jpg"
+                  alt="Mesa de cuidado para unhas em estética minimalista quente (imagem demonstrativa da prévia)"
+                  class="editorial-frame__img"
+                  id="imgPreviewHero"
+                  data-default-src="hero-ritual.jpg"
+                />
+                <div class="editorial-frame__neutral" id="placeholderHero">
+                  <span class="brand-monogram brand-monogram--lg" aria-hidden="true">MB</span>
+                  <p>Espaço reservado para foto de apresentação aprovada pela Malu</p>
+                </div>
+
+                <figcaption class="demo-photo-tag" id="tagHero">
+                  Ambientação demonstrativa • prévia
+                </figcaption>
+
+                <div class="photo-actions">
+                  <label class="photo-action-pill" title="Testar uma foto real da Malu neste destaque">
+                    <input type="file" accept="image/*" data-photo-input="hero" hidden />
+                    <span>Testar foto</span>
+                  </label>
+                  <button type="button" class="photo-action-pill" data-photo-reset="hero" hidden>
+                    Restaurar
+                  </button>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRIORIDADE 01: COMPARATIVO LADO A LADO NO CELULAR (Banho de Gel × Alongamento) -->
+        <section class="compare-section" id="comparativo" aria-labelledby="comparativo-heading">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Comparativo lado a lado</p>
+              <h2 class="section-title" id="comparativo-heading">Banho de Gel ou Alongamento?</h2>
+              <p class="section-lead">
+                Os dois procedimentos ficam lado a lado para você comparar cada detalhe. Toque no serviço que mais combina com suas unhas para montar sua consulta de horário.
+              </p>
+            </div>
+
+            <!-- Grade 2 colunas reais em todas as telas mobile (320px+) com linhas sincronizadas -->
+            <div
+              class="compare-matrix"
+              role="region"
+              aria-label="Comparação lado a lado entre Banho de Gel e Alongamento"
+            >
+              <!-- COLUNA ESQUERDA: BANHO DE GEL -->
+              <article class="compare-card" data-service-card="Banho de Gel" id="card-banho">
+                <div class="compare-card__top">
+                  <div class="editorial-frame editorial-frame--card" data-slot="banho">
+                    <img
+                      src="banho-gel.jpg"
+                      alt="Unhas naturais curtas com acabamento translúcido e brilho em gel (foto demonstrativa)"
+                      class="editorial-frame__img"
+                      id="imgPreviewBanho"
+                      data-default-src="banho-gel.jpg"
+                    />
+                    <div class="editorial-frame__neutral" id="placeholderBanho">
+                      <svg class="nail-vector" viewBox="0 0 100 72" fill="none" aria-hidden="true">
+                        <path d="M35 60V36C35 26.5 41.5 20 50 20C58.5 20 65 26.5 65 36V60" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.55" />
+                        <path d="M39 42C39 30.5 43.8 23 50 23C56.2 23 61 30.5 61 42C61 44.8 56.2 46.5 50 46.5C43.8 46.5 39 44.8 39 42Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.3" />
+                      </svg>
+                      <span>Foto a aprovar</span>
+                    </div>
+
+                    <span class="demo-photo-tag demo-photo-tag--sm" id="tagBanho">Foto demo</span>
+
+                    <div class="photo-actions photo-actions--sm">
+                      <label class="photo-action-pill" title="Testar foto real de Banho de Gel">
+                        <input type="file" accept="image/*" data-photo-input="banho" hidden />
+                        <span>Trocar</span>
+                      </label>
+                      <button type="button" class="photo-action-pill" data-photo-reset="banho" hidden>
+                        ↺
+                      </button>
+                    </div>
+                  </div>
+
+                  <span class="service-badge">Sobre a unha natural</span>
+                  <h3 class="compare-card__title">Banho de Gel</h3>
+                </div>
+
+                <div class="compare-row compare-row--tinted">
+                  <span class="compare-row__label">Objetivo</span>
+                  <p class="compare-row__text">
+                    Criar uma camada protetora para sua unha natural parar de quebrar, lascar ou descamar.
+                  </p>
+                </div>
+
+                <div class="compare-row">
+                  <span class="compare-row__label">Comprimento</span>
+                  <p class="compare-row__text">
+                    Mantém o tamanho atual da sua unha e ajuda ela a crescer forte naturalmente.
+                  </p>
+                </div>
+
+                <div class="compare-row compare-row--tinted">
+                  <span class="compare-row__label">Estrutura</span>
+                  <p class="compare-row__text">
+                    Gel aplicado sobre a própria lâmina natural, com leveza, resistência e brilho intenso.
+                  </p>
+                </div>
+
+                <div class="compare-row">
+                  <span class="compare-row__label">Ideal para quem</span>
+                  <p class="compare-row__text">
+                    Já gosta do tamanho da própria unha, mas quer durabilidade e proteção no dia a dia.
+                  </p>
+                </div>
+
+                <div class="compare-row compare-row--tinted">
+                  <span class="compare-row__label">Manutenção</span>
+                  <p class="compare-row__text">
+                    Periódica conforme o crescimento natural, renovando o nivelamento e o brilho.
+                  </p>
+                </div>
+
+                <div class="compare-card__cta">
+                  <button
+                    type="button"
+                    class="pill-btn pill-btn--card"
+                    data-select-service="Banho de Gel"
+                    aria-label="Escolher Banho de Gel e consultar horários"
+                  >
+                    Ver horários →
+                  </button>
+                </div>
+              </article>
+
+              <!-- COLUNA DIREITA: ALONGAMENTO -->
+              <article class="compare-card" data-service-card="Alongamento" id="card-alongamento">
+                <div class="compare-card__top">
+                  <div class="editorial-frame editorial-frame--card" data-slot="alongamento">
+                    <img
+                      src="alongamento.jpg"
+                      alt="Unhas alongadas em formato amendoado delicado e natural (foto demonstrativa)"
+                      class="editorial-frame__img"
+                      id="imgPreviewAlongamento"
+                      data-default-src="alongamento.jpg"
+                    />
+                    <div class="editorial-frame__neutral" id="placeholderAlongamento">
+                      <svg class="nail-vector" viewBox="0 0 100 72" fill="none" aria-hidden="true">
+                        <path d="M35 62V40C35 32 41.5 26 50 26C58.5 26 65 32 65 40V62" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.55" />
+                        <path d="M39 44C39 28 44 12 50 12C56 12 61 28 61 44C61 47 56.2 48.8 50 48.8C43.8 48.8 39 47 39 44Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.3" />
+                      </svg>
+                      <span>Foto a aprovar</span>
+                    </div>
+
+                    <span class="demo-photo-tag demo-photo-tag--sm" id="tagAlongamento">Foto demo</span>
+
+                    <div class="photo-actions photo-actions--sm">
+                      <label class="photo-action-pill" title="Testar foto real de Alongamento">
+                        <input type="file" accept="image/*" data-photo-input="alongamento" hidden />
+                        <span>Trocar</span>
+                      </label>
+                      <button type="button" class="photo-action-pill" data-photo-reset="alongamento" hidden>
+                        ↺
+                      </button>
+                    </div>
+                  </div>
+
+                  <span class="service-badge">Novo comprimento</span>
+                  <h3 class="compare-card__title">Alongamento</h3>
+                </div>
+
+                <div class="compare-row compare-row--tinted">
+                  <span class="compare-row__label">Objetivo</span>
+                  <p class="compare-row__text">
+                    Ganhar comprimento imediato e desenhar um formato uniforme e elegante sob medida.
+                  </p>
+                </div>
+
+                <div class="compare-row">
+                  <span class="compare-row__label">Comprimento</span>
+                  <p class="compare-row__text">
+                    Constrói um novo tamanho logo na aplicação — do curto delicado ao médio ou longo.
+                  </p>
+                </div>
+
+                <div class="compare-row compare-row--tinted">
+                  <span class="compare-row__label">Estrutura</span>
+                  <p class="compare-row__text">
+                    Extensão esculpida com técnica, curvatura equilibrada, resistência e aspecto natural.
+                  </p>
+                </div>
+
+                <div class="compare-row">
+                  <span class="compare-row__label">Ideal para quem</span>
+                  <p class="compare-row__text">
+                    Tem unhas curtas, roídas ou irregulares e deseja mudar formato (amendoado, quadrado).
+                  </p>
+                </div>
+
+                <div class="compare-row compare-row--tinted">
+                  <span class="compare-row__label">Manutenção</span>
+                  <p class="compare-row__text">
+                    Periódica para reposicionar a estrutura conforme a unha cresce com total segurança.
+                  </p>
+                </div>
+
+                <div class="compare-card__cta">
+                  <button
+                    type="button"
+                    class="pill-btn pill-btn--card"
+                    data-select-service="Alongamento"
+                    aria-label="Escolher Alongamento e consultar horários"
+                  >
+                    Ver horários →
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Faixa acolhedora para visitante em dúvida -->
+            <div class="doubt-strip">
+              <div class="doubt-strip__text">
+                <strong>Ainda não tem certeza entre Banho de Gel e Alongamento?</strong>
+                <p>Você pode perguntar sobre horários pedindo uma avaliação rápida do estado atual da sua unha.</p>
+              </div>
+              <button
+                type="button"
+                class="pill-btn pill-btn--sand"
+                data-select-service="Avaliação (dúvida entre Banho de Gel e Alongamento)"
+              >
+                Pedir indicação ao consultar →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ESSÊNCIA DO ESTÚDIO (grid arquitetônico 1px Dear Sundays + pilares acolhedores Studio Evie) -->
+        <section class="pillars-section" id="cuidado" aria-labelledby="pilares-heading">
+          <div class="container">
+            <div class="section-header section-header--compact">
+              <p class="eyebrow">A experiência no estúdio</p>
+              <h2 class="section-title" id="pilares-heading">Delicadeza, técnica e cuidado em cada etapa</h2>
+            </div>
+
+            <div class="hairline-pillars">
+              <div class="pillar-item">
+                <span class="pillar-item__num">01</span>
+                <h3 class="pillar-item__title">Acabamento natural</h3>
+                <p class="pillar-item__desc">
+                  Estruturas leves, finas e proporcionais às suas mãos, sem aspecto pesado ou artificial.
+                </p>
+              </div>
+
+              <div class="pillar-item">
+                <span class="pillar-item__num">02</span>
+                <h3 class="pillar-item__title">Saúde da unha natural</h3>
+                <p class="pillar-item__desc">
+                  Preparação cuidadosa e aplicação técnica pensadas para preservar a integridade da lâmina.
+                </p>
+              </div>
+
+              <div class="pillar-item">
+                <span class="pillar-item__num">03</span>
+                <h3 class="pillar-item__title">Hora marcada sem pressa</h3>
+                <p class="pillar-item__desc">
+                  Atendimento individualizado em Marília, SP, em ambiente calmo e acolhedor.
+                </p>
+              </div>
+
+              <div class="pillar-item">
+                <span class="pillar-item__num">04</span>
+                <h3 class="pillar-item__title">Esmaltação em gel</h3>
+                <p class="pillar-item__desc">
+                  Além do banho de gel e alongamento, também é possível consultar esmaltação em gel.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRIORIDADE 02: COMO PERGUNTAR SOBRE HORÁRIOS -->
+        <section class="schedule-section" id="horarios" aria-labelledby="horarios-heading">
+          <div class="container">
+            <div class="section-header">
+              <p class="eyebrow">Atendimento em Marília, SP</p>
+              <h2 class="section-title" id="horarios-heading">Como perguntar sobre horários</h2>
+              <p class="section-lead">
+                Para receber as opções disponíveis com o tempo certo reservado para você, basta informar 3 detalhes simples. Selecione abaixo para montar sua mensagem pronta:
+              </p>
+            </div>
+
+            <div class="schedule-layout">
+              <!-- Coluna explicativa dos 3 passos -->
+              <ol class="how-to-steps">
+                <li class="how-to-step">
+                  <span class="how-to-step__badge">01</span>
+                  <div>
+                    <strong>Informe o procedimento desejado</strong>
+                    <p>Banho de Gel, Alongamento ou avise se quiser orientação para decidir.</p>
+                  </div>
+                </li>
+                <li class="how-to-step">
+                  <span class="how-to-step__badge">02</span>
+                  <div>
+                    <strong>Diga como estão suas unhas hoje</strong>
+                    <p>Saber se suas unhas estão naturais ou já têm gel/alongamento define a duração exata da vaga.</p>
+                  </div>
+                </li>
+                <li class="how-to-step">
+                  <span class="how-to-step__badge">03</span>
+                  <div>
+                    <strong>Indique sua preferência de período</strong>
+                    <p>Manhã, tarde, fim do dia ou sábado para agilizar as sugestões na agenda.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <!-- Montador interativo da consulta -->
+              <div class="composer-card" aria-label="Montar mensagem para consultar horários">
+                <div class="composer-group">
+                  <span class="composer-label">1. Procedimento de interesse</span>
+                  <div class="pill-choices" role="radiogroup" aria-label="Procedimento">
+                    <button
+                      type="button"
+                      class="choice-chip is-selected"
+                      role="radio"
+                      aria-checked="true"
+                      data-service-option="Banho de Gel"
+                    >
+                      Banho de Gel
+                    </button>
+                    <button
+                      type="button"
+                      class="choice-chip"
+                      role="radio"
+                      aria-checked="false"
+                      data-service-option="Alongamento"
+                    >
+                      Alongamento
+                    </button>
+                    <button
+                      type="button"
+                      class="choice-chip"
+                      role="radio"
+                      aria-checked="false"
+                      data-service-option="Avaliação (dúvida entre Banho de Gel e Alongamento)"
+                    >
+                      Estou em dúvida entre os dois
+                    </button>
+                  </div>
+                </div>
+
+                <div class="composer-group">
+                  <span class="composer-label">2. Como estão suas unhas hoje?</span>
+                  <div class="pill-choices" role="radiogroup" aria-label="Estado atual das unhas">
+                    <button
+                      type="button"
+                      class="choice-chip is-selected"
+                      role="radio"
+                      aria-checked="true"
+                      data-nail-state="naturais (sem produto)"
+                    >
+                      Naturais (sem produto)
+                    </button>
+                    <button
+                      type="button"
+                      class="choice-chip"
+                      role="radio"
+                      aria-checked="false"
+                      data-nail-state="já com gel ou alongamento"
+                    >
+                      Já estou com gel / alongamento
+                    </button>
+                  </div>
+                </div>
+
+                <div class="composer-group">
+                  <span class="composer-label">3. Melhor período para você</span>
+                  <div class="pill-choices" role="radiogroup" aria-label="Período de preferência">
+                    <button
+                      type="button"
+                      class="choice-chip"
+                      role="radio"
+                      aria-checked="false"
+                      data-period-option="Manhã"
+                    >
+                      Manhã
+                    </button>
+                    <button
+                      type="button"
+                      class="choice-chip is-selected"
+                      role="radio"
+                      aria-checked="true"
+                      data-period-option="Tarde"
+                    >
+                      Tarde
+                    </button>
+                    <button
+                      type="button"
+                      class="choice-chip"
+                      role="radio"
+                      aria-checked="false"
+                      data-period-option="Fim do dia"
+                    >
+                      Fim do dia
+                    </button>
+                    <button
+                      type="button"
+                      class="choice-chip"
+                      role="radio"
+                      aria-checked="false"
+                      data-period-option="Sábado"
+                    >
+                      Sábado
+                    </button>
+                  </div>
+                </div>
+
+                <div class="composer-group">
+                  <label class="composer-label" for="dayNoteInput">
+                    Algum dia específico ou detalhe? <span class="composer-optional">(opcional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="dayNoteInput"
+                    class="composer-input"
+                    placeholder="Ex.: preferência por sexta-feira, quero saber valores..."
+                    maxlength="100"
+                  />
+                </div>
+
+                <!-- Caixa editorial da mensagem gerada (linhas finas estilo Dear Sundays) -->
+                <div class="quote-message-box">
+                  <div class="quote-message-box__header">
+                    <span class="quote-message-box__eyebrow">Mensagem pronta para enviar</span>
+                    <span class="quote-message-box__toast" id="copyFeedback" aria-live="polite"></span>
+                  </div>
+                  <p class="quote-message-box__text" id="generatedMessage"></p>
+                </div>
+
+                <div class="composer-actions">
+                  <button
+                    type="button"
+                    class="pill-btn pill-btn--espresso pill-btn--block"
+                    id="primaryChannelBtn"
+                  >
+                    Copiar mensagem para consultar horários →
+                  </button>
+
+                  <a
+                    href="https://www.instagram.com/studiomalubertinoti.nails/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill-btn pill-btn--sand pill-btn--block"
+                    id="secondaryChannelLink"
+                  >
+                    Abrir Instagram (@studiomalubertinoti.nails)
+                  </a>
+                </div>
+
+                <p class="channel-demo-disclaimer" id="channelPendingNote">
+                  <strong>Canal oficial em confirmação na prévia:</strong> assim que a Malu definir o canal principal (WhatsApp, Direct do Instagram ou link de agenda), o botão acima abrirá diretamente a conversa com esta mensagem preenchida.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DÚVIDAS RÁPIDAS (cards com borda lateral terracota 4px inspirados no Studio Evie Nails) -->
+        <section class="faq-section" id="duvidas" aria-labelledby="duvidas-heading">
+          <div class="container container--narrow">
+            <div class="section-header">
+              <p class="eyebrow">Tire suas dúvidas</p>
+              <h2 class="section-title" id="duvidas-heading">Perguntas comuns antes de agendar</h2>
+            </div>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary class="faq-item__question">
+                  O banho de gel aumenta o tamanho da unha na hora?
+                </summary>
+                <p class="faq-item__answer">
+                  Não. O <strong>Banho de Gel</strong> é aplicado sobre o comprimento atual da sua própria unha para protegê-la contra quebras e ajudar no crescimento natural. Se você deseja ganhar comprimento imediatamente, o procedimento indicado é o <strong>Alongamento</strong>.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  Preciso ter certeza entre os dois antes de perguntar horários?
+                </summary>
+                <p class="faq-item__answer">
+                  Não precisa. Basta marcar a opção <em>“Estou em dúvida entre os dois”</em> no montador acima. Contando como está sua unha hoje, fica simples orientar a melhor escolha e reservar o horário adequado.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  Por que avisar se já estou com gel ou alongamento nas unhas?
+                </summary>
+                <p class="faq-item__answer">
+                  Quando já existe produto aplicado, pode ser necessário reservar tempo extra na agenda para remoção segura ou avaliação da estrutura antes do novo procedimento.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  Onde fica o estúdio e como recebo o endereço exato?
+                </summary>
+                <p class="faq-item__answer">
+                  O atendimento é realizado em <strong>Marília, SP</strong>, exclusivamente com hora marcada. O endereço completo e as orientações de chegada são informados junto à confirmação do seu horário.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RODAPÉ AREIA EDITORIAL (inspirado no rodapé #E8D5BE Dear Sundays + assinatura Studio Malu Bertinoti) -->
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <div class="site-footer__brand">
+            <span class="brand-monogram" aria-hidden="true">MB</span>
+            <div>
+              <strong class="site-footer__name">Studio Malu Bertinoti</strong>
+              <p class="site-footer__meta">Nail Designer • Delicadeza, Técnica e Cuidado • Marília, SP</p>
+            </div>
+          </div>
+
+          <a
+            href="https://www.instagram.com/studiomalubertinoti.nails/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill-btn pill-btn--outline-dark pill-btn--sm"
+          >
+            @studiomalubertinoti.nails
+          </a>
+        </div>
+
+        <div class="container site-footer__demo-note">
+          <p>
+            <strong>Antora Digital / Produção 01 — Prévia Gratuita Demonstrativa.</strong> Estilo visual, fotos definitivas e canal oficial de agendamento sujeitos à aprovação da cliente.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
